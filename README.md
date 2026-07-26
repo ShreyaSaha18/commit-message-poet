@@ -1,9 +1,10 @@
 ---
 title: Commit Message Poet
-emoji: 🎋
-colorFrom: green
-colorTo: indigo
+emoji: 🎀
+colorFrom: pink
+colorTo: purple
 sdk: gradio
+sdk_version: 6.20.0
 app_file: app.py
 pinned: false
 ---
@@ -39,10 +40,14 @@ friendly sample instead of ever breaking.
 **Locally:**
 
 ```bash
-pip install -r requirements.txt
-export GEMINI_API_KEY=your_free_key   # Windows: set GEMINI_API_KEY=your_free_key
+pip install gradio -r requirements.txt
 python app.py
 ```
+
+Set your key first — PowerShell: `$env:GEMINI_API_KEY="your_free_key"` ·
+macOS/Linux: `export GEMINI_API_KEY=your_free_key`. (On Hugging Face Spaces,
+Gradio is provided via `sdk_version`, so `requirements.txt` only lists the
+Gemini client.)
 
 Get a free key at <https://aistudio.google.com/app/apikey>.
 
