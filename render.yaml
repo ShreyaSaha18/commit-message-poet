@@ -1,0 +1,15 @@
+# Render Blueprint — deploys the Gradio app on Render's free tier.
+# Render reads this automatically when you create a "Blueprint" from the repo.
+services:
+  - type: web
+    name: commit-message-poet
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      # Set this in the Render dashboard (kept out of the repo as a secret).
+      - key: GEMINI_API_KEY
+        sync: false

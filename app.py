@@ -124,4 +124,14 @@ with gr.Blocks(title="Commit Message Poet") as demo:
 
 
 if __name__ == "__main__":
-    demo.launch(theme=PINK_THEME, css=CUSTOM_CSS)
+    import os
+
+    # Bind to the host/port the platform provides (Render sets $PORT);
+    # falls back to Gradio's default for local runs.
+    port = int(os.environ.get("PORT", 7860))
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=port,
+        theme=PINK_THEME,
+        css=CUSTOM_CSS,
+    )
